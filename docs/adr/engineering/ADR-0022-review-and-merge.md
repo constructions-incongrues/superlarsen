@@ -64,10 +64,10 @@ it does not change what the agent may do.
 
 **What ontrack-engineering recommends, and why.**
 
-| Key | Recommended value | Reason |
-| --- | --- | --- |
-| `review.by` | `maintainer` | a person reads every change before it lands, and in a repository kept by one person, their merge is the only review GitHub allows. Rule `peer` once another account can approve |
-| `review.approvals` | `0` with `maintainer`, `1` with `peer` | the number of approvals the ruleset requires, written where an agent and the check can read it |
+| Key                | Recommended value                      | Reason                                                                                                                                                                          |
+| ------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `review.by`        | `maintainer`                           | a person reads every change before it lands, and in a repository kept by one person, their merge is the only review GitHub allows. Rule `peer` once another account can approve |
+| `review.approvals` | `0` with `maintainer`, `1` with `peer` | the number of approvals the ruleset requires, written where an agent and the check can read it                                                                                  |
 
 `review.by` says where the review a person does happens:
 
@@ -104,11 +104,11 @@ and it changes nothing the agent does.
 
 **On GitHub, a ruleset backs the rule.** On the default branch:
 
-| `review.by` | Ruleset |
-| --- | --- |
-| `maintainer` | require a pull request before merging, with zero approvals |
-| `peer` | require a pull request with `review.approvals` approvals, dismiss stale approvals when new commits are pushed, and require approval of the most recent push |
-| `agent` | require a pull request before merging, with zero approvals |
+| `review.by`  | Ruleset                                                                                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `maintainer` | require a pull request before merging, with zero approvals                                                                                                  |
+| `peer`       | require a pull request with `review.approvals` approvals, dismiss stale approvals when new commits are pushed, and require approval of the most recent push |
+| `agent`      | require a pull request before merging, with zero approvals                                                                                                  |
 
 Leave the bypass list empty, except Dependabot under `peer`, which
 ADR-0018 names, and, with [ADR-0026](ADR-0026-agent-identity.md)'s
@@ -211,7 +211,11 @@ its alias `glab mr accept` (glab 1.86.0). With `claude-code`:
 ```json
 {
   "permissions": {
-    "deny": ["Bash(glab mr merge:*)", "Bash(glab mr accept:*)", "Bash(glab mr approve:*)"]
+    "deny": [
+      "Bash(glab mr merge:*)",
+      "Bash(glab mr accept:*)",
+      "Bash(glab mr approve:*)"
+    ]
   }
 }
 ```
@@ -323,10 +327,10 @@ extra step proves nothing the merge does not already prove.
 
 **The keys.**
 
-| Key | What it holds | Allowed values |
-| --- | --- | --- |
-| `review.by` | where the review a person does happens | `maintainer` (the maintainer's merge), `peer` (another account's approval of the latest push), `agent` (no person) |
-| `review.approvals` | the approvals the default branch's ruleset requires; on GitLab CE, the approvals the team holds itself to | `0` with `maintainer` and `agent`; `1` or more with `peer` |
+| Key                | What it holds                                                                                             | Allowed values                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `review.by`        | where the review a person does happens                                                                    | `maintainer` (the maintainer's merge), `peer` (another account's approval of the latest push), `agent` (no person) |
+| `review.approvals` | the approvals the default branch's ruleset requires; on GitLab CE, the approvals the team holds itself to | `0` with `maintainer` and `agent`; `1` or more with `peer`                                                         |
 
 **An empty key is not a value**: both are required. The values are
 written in this file and nowhere else; whoever needs them links here. See

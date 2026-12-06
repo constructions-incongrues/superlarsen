@@ -66,8 +66,8 @@ proposes.
 
 **What ontrack-engineering recommends, and why.**
 
-| Key | Recommended value | Reason |
-| --- | --- | --- |
+| Key              | Recommended value                               | Reason                                                                                                                                                                                    |
+| ---------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `agent.identity` | `maintainer` on GitHub, `own` on GitLab (below) | on GitHub, for one person, a second identity, a token kept apart and an approval on every agent pull request cost more to set up and keep than the deny entries ADR-0022 already asks for |
 
 On GitHub, `own` is the stronger value. It is worth its setup when **the history must
@@ -114,13 +114,13 @@ only thing that holds it back. It buys attribution, not enforcement.
 
 **A GitHub App or a machine account.**
 
-| | GitHub App | Machine account |
-| --- | --- | --- |
-| Shows as | `your-app[bot]` | a user of its own |
-| Token | an installation token that expires after one hour, minted from the App's private key; a local session needs a helper to mint it | a fine-grained personal access token, long-lived, scoped to the repository |
-| Commits | shown as verified when made through the API without a custom author; a local `git push` is unsigned unless the agent signs | unsigned unless the account signs |
-| Terms | none beyond creating the App | one free machine account in addition to your personal account; a person who accepts the terms is responsible for it |
-| Setup | create the App, install it on the repository, keep its private key | create the account, its 2FA, invite it with the write role, keep its token |
+|          | GitHub App                                                                                                                      | Machine account                                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Shows as | `your-app[bot]`                                                                                                                 | a user of its own                                                                                                   |
+| Token    | an installation token that expires after one hour, minted from the App's private key; a local session needs a helper to mint it | a fine-grained personal access token, long-lived, scoped to the repository                                          |
+| Commits  | shown as verified when made through the API without a custom author; a local `git push` is unsigned unless the agent signs      | unsigned unless the account signs                                                                                   |
+| Terms    | none beyond creating the App                                                                                                    | one free machine account in addition to your personal account; a person who accepts the terms is responsible for it |
+| Setup    | create the App, install it on the repository, keep its private key                                                              | create the account, its 2FA, invite it with the write role, keep its token                                          |
 
 Either satisfies the four rules. The machine account is simpler to run from
 a local session; the App leaves no long-lived token behind.
@@ -259,8 +259,8 @@ maintainers, as ADR-0022 says.
 
 **The key.**
 
-| Key | What it holds | Allowed values |
-| --- | --- | --- |
+| Key              | What it holds                                                                | Allowed values                                                                          |
+| ---------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `agent.identity` | under whose forge identity the agent commits, pushes and opens pull requests | `maintainer`, `own` (then ADR-0022 `review.by: peer` on GitHub, `maintainer` on GitLab) |
 
 **An empty key is not a value.** The value is written in this file and

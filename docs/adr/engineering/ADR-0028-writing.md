@@ -40,8 +40,8 @@ repository that writes in French it translates the terms the team says in
 English: a merge request becomes a « requête de fusion », a fork a
 « bifurcation », a webhook a « crochet Web ». These are the words of
 GitLab's French interface, and agents reproduce them. The reader stops on
-each one, and some are ambiguous: GitLab translates both *commit* and
-*gate* as « validation ».
+each one, and some are ambiguous: GitLab translates both _commit_ and
+_gate_ as « validation ».
 
 [ADR-0002](ADR-0002-localization.md) rules which language each medium is
 written in, not which words. A word list is something a tool can check,
@@ -77,10 +77,10 @@ the repository keeps one glossary.
 
 **What ontrack-engineering recommends, and why.**
 
-| Key | Recommended value | Reason |
-| --- | --- | --- |
-| `writing.glossary` | `docs/glossary.md` | beside the documentation ([ADR-0008](ADR-0008-documentation.md)), the same path with or without arc42 |
-| `writing.loanwords` | `keep` | the team already says the English term; a translation the team never uses is a second name to learn. The cost: a reader who does not know the term finds no French one, so the `definition` column explains it |
+| Key                 | Recommended value  | Reason                                                                                                                                                                                                         |
+| ------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `writing.glossary`  | `docs/glossary.md` | beside the documentation ([ADR-0008](ADR-0008-documentation.md)), the same path with or without arc42                                                                                                          |
+| `writing.loanwords` | `keep`             | the team already says the English term; a translation the team never uses is a second name to learn. The cost: a reader who does not know the term finds no French one, so the `definition` column explains it |
 
 **A starting glossary.** Copy it to `writing.glossary`, then add and remove
 rows. The forge terms' `avoid french` forms come from GitLab's French
@@ -90,27 +90,27 @@ words (« porte », « contrôle », « validation ») are left out: they are ri
 in too many sentences for a blocking check. Add them if your texts allow.
 Vale matches each form literally, so an inflected form is one more form.
 
-| english | french | avoid french | definition |
-| --- | --- | --- | --- |
-| commit | commit | | a recorded change in the history |
-| epic | epic | épopée, épopées | a group of issues that share a goal |
-| fork | fork | bifurcation, bifurcations | a copy of a repository under another owner |
-| gate | gate | contrôle d'approbation, contrôles d'approbation, contrôle de déploiement | a required check a change passes before it goes further |
-| merge request | merge request | requête de fusion, requêtes de fusion, demande de fusion, demandes de fusion | GitLab's pull request |
-| push | push | poussée, poussées | sending commits to a remote |
-| snippet | snippet | extrait de code, extraits de code | a piece of code shared on its own |
-| webhook | webhook | crochet Web, crochets Web | a call the forge makes when an event happens |
-| address an issue | résoudre un problème | adresser un problème | |
-| make sense | avoir du sens | faire du sens | |
-| put the emphasis on | mettre l'accent sur | mettre l'emphase sur, mettre l’emphase sur | |
-| focus on | se concentrer sur | mettre le focus sur | |
-| assume that | présumer que | assumer que | |
-| capitalize on | tirer parti de | capitaliser sur | |
-| be in charge of | être chargé de | être en charge de, est en charge de, sont en charge de | |
-| update | mettre à jour | mettre à date, mis à date | |
-| to date | jusqu'à présent | jusqu'à date, jusqu’à date | |
-| align with | aligner sur | aligner avec, aligné avec | |
-| legacy code | code hérité | code legacy | |
+| english             | french               | avoid french                                                                 | definition                                              |
+| ------------------- | -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------- |
+| commit              | commit               |                                                                              | a recorded change in the history                        |
+| epic                | epic                 | épopée, épopées                                                              | a group of issues that share a goal                     |
+| fork                | fork                 | bifurcation, bifurcations                                                    | a copy of a repository under another owner              |
+| gate                | gate                 | contrôle d'approbation, contrôles d'approbation, contrôle de déploiement     | a required check a change passes before it goes further |
+| merge request       | merge request        | requête de fusion, requêtes de fusion, demande de fusion, demandes de fusion | GitLab's pull request                                   |
+| push                | push                 | poussée, poussées                                                            | sending commits to a remote                             |
+| snippet             | snippet              | extrait de code, extraits de code                                            | a piece of code shared on its own                       |
+| webhook             | webhook              | crochet Web, crochets Web                                                    | a call the forge makes when an event happens            |
+| address an issue    | résoudre un problème | adresser un problème                                                         |                                                         |
+| make sense          | avoir du sens        | faire du sens                                                                |                                                         |
+| put the emphasis on | mettre l'accent sur  | mettre l'emphase sur, mettre l’emphase sur                                   |                                                         |
+| focus on            | se concentrer sur    | mettre le focus sur                                                          |                                                         |
+| assume that         | présumer que         | assumer que                                                                  |                                                         |
+| capitalize on       | tirer parti de       | capitaliser sur                                                              |                                                         |
+| be in charge of     | être chargé de       | être en charge de, est en charge de, sont en charge de                       |                                                         |
+| update              | mettre à jour        | mettre à date, mis à date                                                    |                                                         |
+| to date             | jusqu'à présent      | jusqu'à date, jusqu’à date                                                   |                                                         |
+| align with          | aligner sur          | aligner avec, aligné avec                                                    |                                                         |
+| legacy code         | code hérité          | code legacy                                                                  |                                                         |
 
 For more entries, the [CNCF glossary](https://glossary.cncf.io/) and the
 [Kubernetes glossary](https://kubernetes.io/docs/reference/glossary/) exist
@@ -134,9 +134,9 @@ files=$(git diff --cached --name-only --diff-filter=ACM -- '*.md')
 ```
 
 `commit-msg` is the only place a commit message meets Vale. It drops git's
-comment lines and the Conventional Commits prefix (`fix(adr): `), whose
-colon French typography would flag, and uses the style of the commit
-language ADR-0002 rules, named in `.vale/commit.ini`
+comment lines and the Conventional Commits prefix (`fix(adr):` and the
+space after it), whose colon French typography would flag, and uses the
+style of the commit language ADR-0002 rules, named in `.vale/commit.ini`
 (`StylesPath = styles`, then `[*]` and `BasedOnStyles = GlossaryFrench`):
 
 ```sh
@@ -321,10 +321,10 @@ need.
 
 **The keys.**
 
-| Key | What it holds | Allowed values |
-| --- | --- | --- |
-| `writing.glossary` | where the glossary lives | a relative path, or `none` |
-| `writing.loanwords` | what an agent does with an English term the glossary lacks | `keep` or `translate` |
+| Key                 | What it holds                                              | Allowed values             |
+| ------------------- | ---------------------------------------------------------- | -------------------------- |
+| `writing.glossary`  | where the glossary lives                                   | a relative path, or `none` |
+| `writing.loanwords` | what an agent does with an English term the glossary lacks | `keep` or `translate`      |
 
 **`rejected` means the repository keeps no glossary** and lets agents pick
 their words. Both keys are required: an empty key is not a value. The value

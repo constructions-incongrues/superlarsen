@@ -87,12 +87,12 @@ is a secret in the repository ([ADR-0015](ADR-0015-secrets.md)).
 
 **What ontrack-engineering recommends, and why.**
 
-| Key | Recommended value | Reason |
-| --- | --- | --- |
-| `infrastructure.tool` | *no recommendation* | it follows from your providers and from what your team already runs |
-| `infrastructure.source` | *a form, not a value*: a relative path | only this repository knows where its files live |
-| `infrastructure.state` | *anything but `local`* | a remote backend locks the state, survives a lost disk and serves more than one person |
-| `infrastructure.apply` | `manual` | a person reads the plan and applies it, and no workflow holds the tokens of your providers. It also works in a repository with no pipeline |
+| Key                     | Recommended value                      | Reason                                                                                                                                     |
+| ----------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `infrastructure.tool`   | _no recommendation_                    | it follows from your providers and from what your team already runs                                                                        |
+| `infrastructure.source` | _a form, not a value_: a relative path | only this repository knows where its files live                                                                                            |
+| `infrastructure.state`  | _anything but `local`_                 | a remote backend locks the state, survives a lost disk and serves more than one person                                                     |
+| `infrastructure.apply`  | `manual`                               | a person reads the plan and applies it, and no workflow holds the tokens of your providers. It also works in a repository with no pipeline |
 
 **`infrastructure.apply` says who applies a merged change.**
 
@@ -262,12 +262,12 @@ answer this ADR with one word.
 
 **The keys.**
 
-| Key | What it holds | Allowed values |
-| --- | --- | --- |
-| `infrastructure.tool` | what provisions the infrastructure | a tool name such as `terraform`, `opentofu` or `pulumi` |
-| `infrastructure.source` | where its files live | a relative path |
-| `infrastructure.state` | where the state lives | a backend name such as `terraform-cloud`, `s3` or `gcs`, or `local` |
-| `infrastructure.apply` | who applies a merged change | `manual` or `merge` |
+| Key                     | What it holds                      | Allowed values                                                      |
+| ----------------------- | ---------------------------------- | ------------------------------------------------------------------- |
+| `infrastructure.tool`   | what provisions the infrastructure | a tool name such as `terraform`, `opentofu` or `pulumi`             |
+| `infrastructure.source` | where its files live               | a relative path                                                     |
+| `infrastructure.state`  | where the state lives              | a backend name such as `terraform-cloud`, `s3` or `gcs`, or `local` |
+| `infrastructure.apply`  | who applies a merged change        | `manual` or `merge`                                                 |
 
 **`rejected` means this repository provisions nothing**: its
 infrastructure is declared in another repository, set through a

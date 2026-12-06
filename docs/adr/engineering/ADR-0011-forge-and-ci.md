@@ -79,11 +79,11 @@ model ([ADR-0009](ADR-0009-branching.md)), the delivery
 
 **What ontrack-engineering recommends, and why.**
 
-| Key | Recommended value | Reason |
-| --- | --- | --- |
-| `forge.vendor` | the forge the repository is on | an agent on GitLab that reads `gh` and rulesets here looks for settings that do not exist. An absent key reads as `github` |
-| `forge.gate` | `blocking` | a check that prevents nothing is not a check, it is a report. Make it real with a ruleset that requires the pipeline's checks on the default branch |
-| `forge.audit` | `zizmor` | it reads workflows for what this ADR's rules forbid: a movable action reference, `pull_request_target`, a template expanded into `run:`, permissions wider than a job needs. actionlint checks that a workflow parses, not that it is safe |
+| Key                 | Recommended value                                                        | Reason                                                                                                                                                                                                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `forge.vendor`      | the forge the repository is on                                           | an agent on GitLab that reads `gh` and rulesets here looks for settings that do not exist. An absent key reads as `github`                                                                                                                                                                                             |
+| `forge.gate`        | `blocking`                                                               | a check that prevents nothing is not a check, it is a report. Make it real with a ruleset that requires the pipeline's checks on the default branch                                                                                                                                                                    |
+| `forge.audit`       | `zizmor`                                                                 | it reads workflows for what this ADR's rules forbid: a movable action reference, `pull_request_target`, a template expanded into `run:`, permissions wider than a job needs. actionlint checks that a workflow parses, not that it is safe                                                                             |
 | `forge.integration` | `queue` when an organization owns the repository, `up-to-date` otherwise | either one makes the default branch hold exactly what a pipeline ran on. A queue does it without asking anyone to update a branch. GitHub offers merge queues only to public repositories owned by an organization, and to private ones on GitHub Enterprise Cloud, so a repository owned by a user rules `up-to-date` |
 
 `none` is how a repository says it has no pipeline at all: keep `traits:`
@@ -213,7 +213,7 @@ holds only the branch under test. A check that compares with the default
 branch (ADR-0006, ADR-0015) fetches it first, as ADR-0015 shows.
 
 **Secrets are named, never given.** An agent produces the list of secret
-*names* a workflow needs; a person sets the values on the forge. A token, a
+_names_ a workflow needs; a person sets the values on the forge. A token, a
 password or a kubeconfig never goes into a change, a commit or a reply to
 the agent.
 
@@ -225,17 +225,17 @@ With `forge.integration: queue`, the `test`, `scan` and `audit` stages
 also run on `merge_group`. A merge group runs on a temporary branch, not
 on the default branch, so rule 1 keeps it from deploying.
 
-| Stage | Exists when | Its form comes from |
-| --- | --- | --- |
-| `lint` | a tracked file (a `package.json` script, a Makefile target, a `pyproject.toml` section) carries a lint command | that command; the workflow cites the file |
-| `test` | the same, for a test command | that command; the failing threshold is `tests.coverage_target` (ADR-0007) |
-| `scan` | `vulnerabilities.scanner` is not `none` (ADR-0019), on pull requests and on a schedule | that scanner; the failing threshold is `vulnerabilities.fail_on` (ADR-0019) |
-| `audit` | `forge.audit` is not `none` | that tool, on the files under `.github/workflows/` |
-| `build` | always | `languages.main.name` (ADR-0004), plus the frontend (ADR-0013) if ruled |
-| `image` | `delivery.target: container` (ADR-0012) | the registry in `delivery.registry` |
-| `release` | `delivery.release_tool` is neither `manual` nor `none` | that tool (ADR-0012), plus the SBOM when `vulnerabilities.sbom` is not `none` (ADR-0019) |
-| `deploy` | `deployment.manifests` is a relative path; one job per entry of `delivery.environments`, in order, each with its own trigger | the manifests in that path |
-| propose elsewhere | `deployment.manifests` is a URL; this replaces `deploy` | that address |
+| Stage             | Exists when                                                                                                                  | Its form comes from                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `lint`            | a tracked file (a `package.json` script, a Makefile target, a `pyproject.toml` section) carries a lint command               | that command; the workflow cites the file                                                |
+| `test`            | the same, for a test command                                                                                                 | that command; the failing threshold is `tests.coverage_target` (ADR-0007)                |
+| `scan`            | `vulnerabilities.scanner` is not `none` (ADR-0019), on pull requests and on a schedule                                       | that scanner; the failing threshold is `vulnerabilities.fail_on` (ADR-0019)              |
+| `audit`           | `forge.audit` is not `none`                                                                                                  | that tool, on the files under `.github/workflows/`                                       |
+| `build`           | always                                                                                                                       | `languages.main.name` (ADR-0004), plus the frontend (ADR-0013) if ruled                  |
+| `image`           | `delivery.target: container` (ADR-0012)                                                                                      | the registry in `delivery.registry`                                                      |
+| `release`         | `delivery.release_tool` is neither `manual` nor `none`                                                                       | that tool (ADR-0012), plus the SBOM when `vulnerabilities.sbom` is not `none` (ADR-0019) |
+| `deploy`          | `deployment.manifests` is a relative path; one job per entry of `delivery.environments`, in order, each with its own trigger | the manifests in that path                                                               |
+| propose elsewhere | `deployment.manifests` is a URL; this replaces `deploy`                                                                      | that address                                                                             |
 
 An absent stage is a full ruling: an agent that adds a job in these cases
 has invented one. A command named only in an agent instructions file does
@@ -373,11 +373,11 @@ red pipeline blocks the merge.
 
 **The key.**
 
-| Key | What it holds | Allowed values |
-| --- | --- | --- |
-| `forge.vendor` | the forge the repository is on | `github`, `gitlab` (self-managed CE); absent reads as `github` |
-| `forge.gate` | what a red pipeline prevents | `blocking` (nothing merges on red), `informative` (it reports, review decides), `none` (no pipeline) |
-| `forge.audit` | what reads the workflows for what the rules forbid | `zizmor`, another named tool, or `none` |
+| Key                 | What it holds                                                    | Allowed values                                                                                                                     |
+| ------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `forge.vendor`      | the forge the repository is on                                   | `github`, `gitlab` (self-managed CE); absent reads as `github`                                                                     |
+| `forge.gate`        | what a red pipeline prevents                                     | `blocking` (nothing merges on red), `informative` (it reports, review decides), `none` (no pipeline)                               |
+| `forge.audit`       | what reads the workflows for what the rules forbid               | `zizmor`, another named tool, or `none`                                                                                            |
 | `forge.integration` | what is tested before a pull request lands on the default branch | `queue` (a merge queue), `up-to-date` (the branch must contain the default branch's tip), `none` (the pull request's own run only) |
 
 **Testing a workflow before pushing**, in three steps, cheapest first. Install
@@ -385,11 +385,11 @@ red pipeline blocks the merge.
 checked against the checksum file each project publishes, in
 `$HOME/.local/bin`, without `sudo`.
 
-| Step | Command | Expect |
-| --- | --- | --- |
-| 1. the configuration parses | `actionlint` (it finds `.github/workflows` itself) | no error |
-| 2. the predicted jobs are there | `act -l` (needs no Docker daemon) | at least the jobs the stage table predicts, and none it excludes |
-| 3. they run | `act -P ubuntu-latest=catthehacker/ubuntu:act-latest --env-file /dev/null --secret-file /dev/null --var-file /dev/null` | lint, test and build green; deploy red, since it runs against nothing |
+| Step                            | Command                                                                                                                 | Expect                                                                |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 1. the configuration parses     | `actionlint` (it finds `.github/workflows` itself)                                                                      | no error                                                              |
+| 2. the predicted jobs are there | `act -l` (needs no Docker daemon)                                                                                       | at least the jobs the stage table predicts, and none it excludes      |
+| 3. they run                     | `act -P ubuntu-latest=catthehacker/ubuntu:act-latest --env-file /dev/null --secret-file /dev/null --var-file /dev/null` | lint, test and build green; deploy red, since it runs against nothing |
 
 Notes on `act`, measured on 2026-09-20:
 
@@ -403,7 +403,7 @@ Notes on `act`, measured on 2026-09-20:
 - **`act -l` does not evaluate `if:`.** It lists the static graph, so
   distrust a job it shows.
 - On Apple Silicon, add `--container-architecture linux/amd64`. `act -j
-  <job>` runs a single job.
+<job>` runs a single job.
 - Do not lift these flags to get green.
 - **Three greens do not make a working deploy.** Registry access, the apply
   tool, the namespace and admission policies are untouched.
@@ -424,7 +424,7 @@ Measured with zizmor 1.32.0, offline, without configuration:
   (`artipacked`), and `contents: write` at workflow level when the workflow
   has several jobs (`excessive-permissions`).
 - **Not flagged:** `echo ${{ secrets.X }}`, a bare `env`, `curl -u
-  user:pass`, and workflow-level `contents: write` in a single-job
+user:pass`, and workflow-level `contents: write` in a single-job
   workflow. Rule 4 stays with review, as does rule 1.
 
 **Checking rule 1 by hand.** Run

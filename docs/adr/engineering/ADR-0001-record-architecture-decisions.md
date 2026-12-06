@@ -69,16 +69,16 @@ line fails on an ADR file placed directly in `docs/adr/` and prints the
 **3. The frontmatter is the machine source.**
 
 ```yaml
-adr: ADR-0006        # must match the file name
-slug: commits        # must match the file name
+adr: ADR-0006 # must match the file name
+slug: commits # must match the file name
 title: Commits
-status: accepted     # proposed as shipped; accepted or rejected once ruled
-revision: 1          # written by ontrack-engineering: it dates the convention, not the file
-date: 2026-11-14     # the day you ruled
+status: accepted # proposed as shipped; accepted or rejected once ruled
+revision: 1 # written by ontrack-engineering: it dates the convention, not the file
+date: 2026-11-14 # the day you ruled
 authors: [Your Name] # the people who decided, no email addresses
-supersedes: []       # the ADRs this one replaces
-check: npx --no-install ontrack-engineering-check ADR-0006  # optional, see rule 8
-traits: {...}        # the machine-readable part of the ruling
+supersedes: [] # the ADRs this one replaces
+check: npx --no-install ontrack-engineering-check ADR-0006 # optional, see rule 8
+traits: { ... } # the machine-readable part of the ruling
 ```
 
 The reverse edge is not written, it is computed: an ADR is superseded when
