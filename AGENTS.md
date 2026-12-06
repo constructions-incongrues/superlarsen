@@ -89,10 +89,9 @@ Pour ajouter un service exposé sur le web, ajouter le réseau `caddy` et les la
 - Cartons applique le dépôt et n'y écrit jamais ([ADR-0002](docs/adr/local/ADR-0002-cartons-config-from-repository.md)). Une stack se modifie par une PR, jamais dans l'interface de Cartons : la synchronisation suivante écraserait la modification.
 
 <!-- ontrack:begin -->
-
 ## Project instructions (ontrack)
 
-When asked to review, rule on or supersede an ADR, run `npx ontrack review [adr]` and follow its output.
+When asked to review, rule on or supersede an ADR, run `npx ontrack review [adr]` and follow its output. When asked to record a new decision, run `npx ontrack decide` and follow its output.
 
 ### Record architecture decisions (engineering/ADR-0001-record-architecture-decisions)
 
@@ -113,6 +112,8 @@ localization:
     comments:
 ```
 
+- Write documentation, commit messages, code and comments in the language the matching `localization.language` key rules (`localization.language.default` when that key is empty) from the first draft, and never write English first to translate it.
+
 ### Validation (engineering/ADR-0005-validation)
 
 ```yaml
@@ -125,7 +126,8 @@ validation:
 
 ```yaml
 commits:
-  scopes: [bookstack, castopod, libretime, sftp, wordpress, cloudflare, hetzner]
+  scopes:
+    [bookstack, castopod, libretime, sftp, wordpress, cloudflare, hetzner]
   tool: none
 ```
 
@@ -161,8 +163,10 @@ architecture:
 
 ```yaml
 forge:
+  vendor: github
   gate: blocking
   audit: zizmor
+  integration: queue
 ```
 
 ### Delivery (engineering/ADR-0012-delivery)
@@ -272,5 +276,10 @@ tools:
 agent:
   identity: maintainer
 ```
+
+### Not yet decided
+
+- Infrastructure (engineering/ADR-0027-infrastructure)
+- Writing (engineering/ADR-0028-writing)
 
 <!-- ontrack:end -->
