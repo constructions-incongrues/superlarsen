@@ -6,7 +6,7 @@
     "astro": "7.4.13",
     "astro-mermaid": "2.2.0",
     "engineering": "npm:@trivoallan/ontrack-engineering@^0.10.0",
-    "likec4": "1.61.0"
+    "likec4": "1.61.1"
   },
   "allowScripts": {
     "@jackchuka/mdschema@0.15.1": true
