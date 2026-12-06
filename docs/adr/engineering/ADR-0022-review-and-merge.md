@@ -3,7 +3,7 @@ adr: ADR-0022
 slug: review-and-merge
 title: Review and merge
 status: accepted
-revision: 3
+revision: 4
 date: 2026-11-21
 authors: [Tristan Rivoallan]
 supersedes: []
@@ -18,14 +18,15 @@ traits:
 
 ## Status
 
-Accepted
+Proposed
 
-> **What is this file?** A question governance asks your repository, with
-> the answer it recommends. While it says `status: proposed`, you may edit
-> it freely. `revision:` dates the question, not the file: you do not fill
-> it, and it only moves when the question changes. `rejected` is a full
-> answer: when the question does not apply here, rule `rejected`, remove
-> the whole `traits:` block, and say what stands in for it.
+> **What is this file?** A convention ontrack-engineering proposes to your
+> repository, with the values it recommends. While it says
+> `status: proposed`, you may edit it freely. `revision:` dates the
+> convention, not the file: you do not fill it, and it only moves when the
+> convention changes. `rejected` is a full ruling: when the convention
+> does not apply here, rule `rejected`, remove the whole `traits:` block,
+> and say what stands in for it.
 > [ADR-0001](ADR-0001-record-architecture-decisions.md) explains the
 > mechanics.
 
@@ -61,7 +62,7 @@ it does not change what the agent may do.
 
 ## Decision
 
-**What governance recommends, and why.**
+**What ontrack-engineering recommends, and why.**
 
 | Key                | Recommended value                      | Reason                                                                                                                                                                          |
 | ------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -81,7 +82,7 @@ because a maintainer cannot approve their own pull request and the agent
 never approves; `1` or more with `peer`. The number is your own choice,
 and it changes nothing the agent does.
 
-**What governance fixes, whatever you rule:**
+**What ontrack-engineering fixes, whatever you rule:**
 
 1. **The agent opens the pull request ready for review, says when its
    checks are green, and never approves a pull request**, its own or
@@ -185,6 +186,58 @@ With `peer`, only the `gh pr review` hook. Each hook reads the tool call on
 its standard input. With `[claude-code, copilot]`, keep both the denies and
 the hooks.
 
+**With [ADR-0011](ADR-0011-forge-and-ci.md)'s `forge.vendor: gitlab`**, the
+six rules hold, for merge requests and `glab mr merge`. What backs them is
+different. Measured on GitLab CE 19.6.2 on 2026-11-30, on a disposable
+instance and on no other:
+
+- **The default branch is protected**: "Allowed to push and merge" is No
+  one, "Allowed to merge" is Maintainers. A token with the Developer role is
+  then refused the merge, `auto_merge` and the `/merge` quick action, a push
+  to the branch, and any change to its protection.
+- **With `maintainer`, the agent's role is the guard**, so the agent needs a
+  token of its own with the Developer role: rule
+  [ADR-0026](ADR-0026-agent-identity.md) `own`. An agent that holds a
+  Maintainer's token merges, and no setting above stops it.
+- **With `peer`, CE requires no approval.** The approval is a convention
+  nothing enforces: the API of CE answers `404` for approval rules, and the
+  author of a merge request can approve it. Where only Maintainers may
+  merge, an agent with the Developer role cannot use rule 3.
+- **With `agent`**, the agent needs a role that merges.
+
+The denies name `glab mr approve` and, with `maintainer`, `glab mr merge` and
+its alias `glab mr accept` (glab 1.86.0). With `claude-code`:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Bash(glab mr merge:*)",
+      "Bash(glab mr accept:*)",
+      "Bash(glab mr approve:*)"
+    ]
+  }
+}
+```
+
+With `opencode`, last in `permissions`:
+
+```json
+{
+  "permissions": [
+    { "action": "shell", "resource": "glab mr approve *", "effect": "deny" },
+    { "action": "shell", "resource": "glab mr merge *", "effect": "deny" },
+    { "action": "shell", "resource": "glab mr accept *", "effect": "deny" }
+  ]
+}
+```
+
+With `copilot`, the hooks above, with `glab mr approve` and `glab mr merge`
+in place of the `gh` commands, and one more for `glab mr accept`. With
+`peer`, only `glab mr approve`. `glab api` and a `git push` match none of
+these, as `gh api` does not: on GitLab too, the role closes the merge, and
+the deny is there against a mistake.
+
 If the GitHub MCP server is installed, deny its review and merge tools as
 well, under the names your configuration gives the server (for example
 `mcp__github__create_pull_request_review` and
@@ -264,8 +317,8 @@ extra step proves nothing the merge does not already prove.
 
 ## References
 
-- Original to governance; no surdesrails SDR asks this question.
-- [ADR-0001](ADR-0001-record-architecture-decisions.md): how governance ADRs are ruled on.
+- Original to ontrack-engineering.
+- [ADR-0001](ADR-0001-record-architecture-decisions.md): how ontrack-engineering ADRs are ruled on.
 - [ADR-0009](ADR-0009-branching.md): one change, one branch, one pull request.
 - [ADR-0011](ADR-0011-forge-and-ci.md): the required checks a merge waits for.
 - [ADR-0017](ADR-0017-agent-tooling.md): `agent.hosts`, which decides what the check reads.
@@ -274,17 +327,18 @@ extra step proves nothing the merge does not already prove.
 
 **The keys.**
 
-| Key                | What it holds                                       | Allowed values                                                                                                     |
-| ------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `review.by`        | where the review a person does happens              | `maintainer` (the maintainer's merge), `peer` (another account's approval of the latest push), `agent` (no person) |
-| `review.approvals` | the approvals the default branch's ruleset requires | `0` with `maintainer` and `agent`; `1` or more with `peer`                                                         |
+| Key                | What it holds                                                                                             | Allowed values                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `review.by`        | where the review a person does happens                                                                    | `maintainer` (the maintainer's merge), `peer` (another account's approval of the latest push), `agent` (no person) |
+| `review.approvals` | the approvals the default branch's ruleset requires; on GitLab CE, the approvals the team holds itself to | `0` with `maintainer` and `agent`; `1` or more with `peer`                                                         |
 
-**An empty key is not an answer**: both are required. The values are
+**An empty key is not a value**: both are required. The values are
 written in this file and nowhere else; whoever needs them links here. See
 ADR-0001 for the check command.
 
-**Revisions.** What changed in the question at each revision, and what
-a repository that already ruled must re-answer.
+**Revisions.** What changed in the convention at each revision, and what
+a repository that already ruled must rule on again.
 
-- Revision 2: `review.merge_by` is replaced by `review.by` and `review.approvals`, which also take over ADR-0011's `forge.review`. The agent never approves; with `peer` it may merge once GitHub accepts it. Re-answer both keys and delete `review.merge_by`: `forge.review: author` with `merge_by: person` becomes `maintainer` with `approvals: 0`; `forge.review: peer` becomes `peer` with the approvals your ruleset requires, at least `1`; `merge_by: agent` becomes `agent` with `approvals: 0`. Add the `Bash(gh pr review:*)` deny.
-- Revision 3: the denies are required on each host of ADR-0017's `agent.hosts`, and the Decision shows the opencode rules. The keys are unchanged: nothing to re-answer; a repository whose `agent.hosts` holds `opencode` adds the denies to `opencode.json`.
+- Revision 2: `review.merge_by` is replaced by `review.by` and `review.approvals`, which also take over ADR-0011's `forge.review`. The agent never approves; with `peer` it may merge once GitHub accepts it. Rule on both keys again and delete `review.merge_by`: `forge.review: author` with `merge_by: person` becomes `maintainer` with `approvals: 0`; `forge.review: peer` becomes `peer` with the approvals your ruleset requires, at least `1`; `merge_by: agent` becomes `agent` with `approvals: 0`. Add the `Bash(gh pr review:*)` deny.
+- Revision 3: the denies are required on each host of ADR-0017's `agent.hosts`, and the Decision shows the opencode rules. The keys are unchanged: nothing to rule on again; a repository whose `agent.hosts` holds `opencode` adds the denies to `opencode.json`.
+- Revision 4: what `review.by` means with ADR-0011's `forge.vendor: gitlab`, and the `glab` denies. The keys are unchanged: a repository on GitHub has nothing to rule on. A repository that ruled this ADR `rejected` because its forge is GitLab may rule it again, once ADR-0011 rules `forge.vendor: gitlab`.
