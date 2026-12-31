@@ -66,12 +66,12 @@ Pour modifier `stacks/libretime/`, `config.template.yml` reste la source de vér
 
 ## Sauvegardes
 
-Chaque stack (sauf sftp) inclut un service `stack-back` (`ghcr.io/lawndoc/stack-back:v1.4.5`) qui lance chaque jour à 01:00 UTC une sauvegarde Restic vers Cloudflare R2. Rétention : 7 quotidiennes, 4 hebdomadaires, 12 mensuelles, 3 annuelles.
+Chaque stack (sauf sftp) inclut un service `stack-back` (`ghcr.io/lawndoc/stack-back:v1.4.5`) qui lance chaque jour une sauvegarde Restic vers Cloudflare R2. Chaque stack a son heure, réglée par `CRON_SCHEDULE` dans le service `backup` de son `compose.yaml` : WordPress 02:00, BookStack 03:00, LibreTime 04:00, Castopod 05:00 (UTC). Deux stacks ne partagent jamais la même heure : `stack-back` v1.4.5 en sauterait une. Rétention : 7 quotidiennes, 4 hebdomadaires, 12 mensuelles, 3 annuelles.
 
 Les services s'inscrivent aux sauvegardes par des labels Docker :
 
 - `stack-back.volumes: true` : sauvegarde les volumes nommés ou montés du service ;
-- `stack-back.mysql: true` / `stack-back.mariadb: true` / `stack-back.postgres: true` : fait un dump de la base avant la sauvegarde.
+- `stack-back.mysql: true` / `stack-back.mariadb: true` / `stack-back.postgres: true` : fait un dump de la base avant la sauvegarde. Le label suit les variables du service, pas son moteur : `mysql` lit `MYSQL_*`, `mariadb` lit `MARIADB_*`.
 
 ## Réseau
 

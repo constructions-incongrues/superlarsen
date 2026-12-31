@@ -145,7 +145,7 @@ model {
   caddy -> superlarsen 'route les domaines'
   terraformcloud -> cloudflare 'DNS, WAF et buckets'
   terraformcloud -> hetznercloud 'volume'
-  superlarsen -> r2 'sauvegardes Restic, chaque jour à 01:00 UTC'
+  superlarsen -> r2 'sauvegardes Restic, chaque nuit, une heure par stack'
   superlarsen -> gmail 'envoie les e-mails'
 }
 
