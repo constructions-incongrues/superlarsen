@@ -33,7 +33,7 @@ sequenceDiagram
     participant D as Base de données
     participant R as Cloudflare R2
     participant E as Gmail SMTP
-    Note over B: chaque jour à 01:00 UTC
+    Note over B: chaque jour, une heure par stack (02:00 à 05:00 UTC)
     B->>D: dump (labels stack-back.mysql / mariadb / postgres)
     B->>R: sauvegarde Restic des volumes et dumps
     B->>R: purge 7 j / 4 s / 12 m / 3 a
@@ -56,7 +56,7 @@ Cartons tourne sur le serveur `cartons`. Le perdre, c'est perdre aussi Cartons e
 4. Cartons synchronise le dépôt et déploie les stacks.
 5. Le mainteneur restaure depuis R2 ce que le volume ne porte pas, avec le guide ci-dessus : la base de BookStack dans tous les cas, puisqu'elle est sur le disque du serveur, et toutes les données si le volume est perdu.
 
-La perte est au plus celle des données écrites depuis la sauvegarde de 01:00 UTC.
+La perte est au plus celle des données écrites depuis la dernière sauvegarde nocturne.
 
 ## Modifier l'infrastructure
 

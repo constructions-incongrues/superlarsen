@@ -159,6 +159,10 @@ services:
   backup:
     image: ghcr.io/lawndoc/stack-back:v1.4.5
     env_file: .env
+    environment:
+      # Une heure par stack : lancés ensemble, les stack-back de cartons se bloquent entre eux.
+      # Réglé ici et non dans .env, que les autres services lisent : le changer les recréerait.
+      CRON_SCHEDULE: 0 4 * * *
     volumes:
       - /var/run/docker.sock:/tmp/docker.sock:ro
       - ./cache:/cache

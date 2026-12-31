@@ -22,7 +22,8 @@ services:
     volumes:
       - /mnt/superlarsen/castopod/db:/var/lib/mysql
     labels:
-      stack-back.mariadb: true
+      # mysql et non mariadb : stack-back choisit les variables lues (MYSQL_*), pas le moteur.
+      stack-back.mysql: true
     restart: unless-stopped
     env_file: .env
 
@@ -39,6 +40,10 @@ services:
   backup:
     image: ghcr.io/lawndoc/stack-back:v1.4.5
     env_file: .env
+    environment:
+      # Une heure par stack : lancés ensemble, les stack-back de cartons se bloquent entre eux.
+      # Réglé ici et non dans .env, que les autres services lisent : le changer les recréerait.
+      CRON_SCHEDULE: 0 5 * * *
     volumes:
       - /var/run/docker.sock:/tmp/docker.sock:ro
       - ./cache:/cache
