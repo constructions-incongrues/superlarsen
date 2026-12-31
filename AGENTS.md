@@ -66,7 +66,7 @@ Pour modifier `stacks/libretime/`, `config.template.yml` reste la source de vér
 
 ## Sauvegardes
 
-Chaque stack (sauf sftp) inclut un service `stack-back` (`ghcr.io/lawndoc/stack-back:v1.4.5`) qui lance chaque jour une sauvegarde Restic vers Cloudflare R2. Chaque stack a son heure, réglée par `CRON_SCHEDULE` dans le service `backup` de son `compose.yaml` : WordPress 02:00, BookStack 03:00, LibreTime 04:00, Castopod 05:00 (UTC). Deux stacks ne partagent jamais la même heure : `stack-back` v1.4.5 en sauterait une. Rétention : 7 quotidiennes, 4 hebdomadaires, 12 mensuelles, 3 annuelles.
+Chaque stack (sauf sftp) inclut un service `stack-back` (`ghcr.io/lawndoc/stack-back:v1.4.5`) qui lance chaque jour une sauvegarde Restic vers Cloudflare R2. Chaque stack a son heure, réglée par `CRON_SCHEDULE` dans le service `backup` de son `compose.yaml` : WordPress 02:00, BookStack 03:00, LibreTime 04:00, Castopod 05:00 (UTC). Deux stacks ne partagent jamais la même heure : `stack-back` v1.4.5 en sauterait une. Chaque stack a aussi son dépôt Restic (`RESTIC_REPOSITORY`) : la rétention regroupe les instantanés par chemin, et toutes les stacks écrivent leurs fichiers sous `/volumes`. Dans un dépôt partagé, la dernière stack de la nuit effacerait les fichiers des autres. Rétention : 7 quotidiennes, 4 hebdomadaires, 12 mensuelles, 3 annuelles.
 
 Les services s'inscrivent aux sauvegardes par des labels Docker :
 
